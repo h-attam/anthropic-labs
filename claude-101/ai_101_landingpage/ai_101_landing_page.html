@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 101</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-background-primary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: var(--color-background-primary);
+            border-bottom: 0.5px solid var(--color-border-tertiary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        nav a {
+            margin-left: 2rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--color-text-primary);
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: var(--color-background-secondary);
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-border-tertiary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-background-tertiary);
+            border-color: var(--color-border-secondary);
+        }
+
+        .cta-button.primary {
+            background-color: var(--color-text-primary);
+            color: var(--color-background-primary);
+            border-color: var(--color-text-primary);
+        }
+
+        .cta-button.primary:hover {
+            opacity: 0.9;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: var(--color-background-primary);
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--color-border-secondary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--color-text-primary);
+        }
+
+        .content-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .content-row.reverse {
+            direction: rtl;
+        }
+
+        .content-row.reverse > * {
+            direction: ltr;
+        }
+
+        .content-box h3 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+        }
+
+        .content-box p {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .content-box ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .content-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+
+        .content-box li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--color-border-secondary);
+        }
+
+        .placeholder-box {
+            background-color: var(--color-background-secondary);
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: 12px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-tertiary);
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background-color: var(--color-background-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        .faq {
+            padding: 3rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--color-background-primary);
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--color-border-secondary);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--color-text-primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: var(--color-background-secondary);
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 1.5rem;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .faq-icon {
+            color: var(--color-text-secondary);
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        footer {
+            background-color: var(--color-background-secondary);
+            border-top: 0.5px solid var(--color-border-tertiary);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .content-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                margin: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">AI 101</div>
+        <nav>
+            <a href="#what-is">What is AI?</a>
+            <a href="#how-works">How it Works</a>
+            <a href="#applications">Applications</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Learn Artificial Intelligence Fundamentals</h1>
+        <p>Master the basics of AI, from core concepts to real-world applications. Everything you need to understand the future of technology.</p>
+        <div>
+            <button class="cta-button primary" onclick="document.getElementById('what-is').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+            <button class="cta-button" onclick="document.getElementById('faq').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Foundational Knowledge</h3>
+            <p>Understand core AI concepts including machine learning, neural networks, and deep learning from scratch.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+            <h3>Practical Applications</h3>
+            <p>Explore real-world uses of AI in healthcare, finance, education, and everyday technology.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Future Ready</h3>
+            <p>Prepare yourself for an AI-driven world with insights into emerging technologies and trends.</p>
+        </div>
+    </section>
+
+    <section id="what-is" class="section">
+        <h2>What is Artificial Intelligence?</h2>
+        <div class="content-row">
+            <div class="content-box">
+                <h3>Definition & Scope</h3>
+                <p>Artificial Intelligence refers to computer systems designed to perform tasks that typically require human intelligence. These include learning from experience, recognizing patterns, understanding language, and making decisions.</p>
+                <ul>
+                    <li>Machine Learning: Systems that learn from data</li>
+                    <li>Natural Language Processing: Understanding human language</li>
+                    <li>Computer Vision: Interpreting visual information</li>
+                    <li>Robotics: Physical task automation</li>
+                </ul>
+            </div>
+            <div class="placeholder-box">Visual Representation</div>
+        </div>
+    </section>
+
+    <section id="how-works" class="section">
+        <h2>How AI Works</h2>
+        <div class="content-row reverse">
+            <div class="content-box">
+                <h3>The Learning Process</h3>
+                <p>Modern AI systems use neural networks—inspired by how our brains work—to process information and improve over time.</p>
+                <ul>
+                    <li>Data Collection: Gather relevant training data</li>
+                    <li>Feature Learning: Identify important patterns</li>
+                    <li>Training: Adjust system weights and parameters</li>
+                    <li>Evaluation: Test accuracy and refine</li>
+                </ul>
+            </div>
+            <div class="placeholder-box">Process Flow</div>
+        </div>
+    </section>
+
+    <section id="applications" class="section">
+        <h2>AI Applications Today</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">86%</div>
+                <div class="stat-label">Enterprises using AI</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500K+</div>
+                <div class="stat-label">AI researchers worldwide</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">9.5T</div>
+                <div class="stat-label">Projected market value by 2030</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Active AI startups</div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="content-box">
+                <h3>Industry Impact</h3>
+                <p>AI is transforming every sector of the economy:</p>
+                <ul>
+                    <li><strong>Healthcare:</strong> Diagnostics and drug discovery</li>
+                    <li><strong>Finance:</strong> Risk analysis and fraud detection</li>
+                    <li><strong>Transportation:</strong> Autonomous vehicles</li>
+                    <li><strong>Retail:</strong> Personalized recommendations</li>
+                    <li><strong>Education:</strong> Adaptive learning systems</li>
+                </ul>
+            </div>
+            <div class="placeholder-box">Industry Examples</div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <h2 style="margin-bottom: 2rem;">Frequently Asked Questions</h2>
+        
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>What's the difference between AI, Machine Learning, and Deep Learning?</span>
+                <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    AI is the broad field of creating intelligent machines. Machine Learning is a subset where systems learn from data without explicit programming. Deep Learning uses neural networks with multiple layers to process complex patterns. Think of it as: AI is the umbrella, Machine Learning is under it, and Deep Learning is a specialized type of Machine Learning.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Is AI going to replace human jobs?</span>
+                <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    AI will transform jobs rather than eliminate them entirely. History shows that new technologies create new roles while automating routine tasks. The key is adaptation—workers will need to develop skills that complement AI, focusing on creativity, complex problem-solving, and human interaction.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>How long does it take to learn AI?</span>
+                <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Basic understanding of AI concepts can be grasped in weeks. Practical skills in machine learning take 3-6 months of dedicated study. Becoming an expert typically requires 1-2 years of study and hands-on experience. It depends on your background and how intensively you learn.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>What programming languages are used in AI?</span>
+                <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Python is the most popular language for AI due to its simplicity and extensive libraries (TensorFlow, PyTorch, scikit-learn). Other languages like R, Java, and C++ are also used. For most beginners, Python is the recommended starting point as it has the richest ecosystem of AI tools.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>What are the ethical concerns with AI?</span>
+                <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Key ethical concerns include bias in training data, privacy violations, lack of transparency, and misuse potential. Responsible AI development requires diverse datasets, explainable models, proper oversight, and clear ethical guidelines. The field is actively working to address these challenges.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 AI 101. Learn artificial intelligence fundamentals online.</p>
+        <p>Empowering the next generation of AI-literate professionals.</p>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.querySelector('.faq-answer');
+            const isActive = element.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-answer').classList.remove('active');
+            });
+            
+            if (!isActive) {
+                element.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
